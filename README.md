@@ -1,119 +1,101 @@
 # Yogarajan Sivakumar
 
-**AI/ML Researcher | Mechanistic and Causal Interpretability · AI Alignment & Safety · Model Evaluation · Uncertainty Quantification and Reliability**
+**AI/ML Researcher | Explainable, Interpretable & Trustworthy AI for Biomedicine**
 
-I’m an AI/ML researcher working on mechanistic interpretability, AI alignment and safety, model evaluation, and uncertainty quantification, with a background in trustworthy machine learning for safety-critical clinical and biomedical applications.
+[Google Scholar](https://scholar.google.com/citations?user=TwdX-04AAAAJ&hl=en) · [OpenReview](https://openreview.net/profile?id=%7EYogarajan_Sivakumar1) · [LinkedIn](https://www.linkedin.com/in/yogarajan-sivakumar/)
 
-Across both frontier-model and medical-AI research, I keep returning to the same problem: **when does an apparently interpretable pattern reflect a real mechanism rather than merely a useful correlation, and when do we know enough about a model to trust it?** Working with ICU clinicians made the practical side of this concrete to me: predictive performance is not enough if we cannot tell when a model should be distrusted, deferred to a human, or safely overruled.
+I am an AI/ML researcher interested in developing machine learning systems whose predictions, explanations, and uncertainty estimates can be trusted in biomedical and other high-stakes applications. My work spans longitudinal electronic health records, physiological time series, medical imaging, pharmacogenomics, and large language models.
 
-## Current research
+My research is motivated by three connected questions:
 
-### ICU Extubation Outcomes & Length-of-Stay Prediction — National University of Singapore × Singapore General Hospital
+- **What has a model actually learned?**
+- **Do its explanations faithfully reflect its behavior?**
+- **Does the information it provides improve decisions under uncertainty?**
 
-**First-author work in progress**
+I approach these questions through interpretable model design, representation analysis, causal reasoning, uncertainty quantification, and rigorous experimental validation.
 
-I am continuing a research collaboration with professors at the **National University of Singapore** and clinicians at **Singapore General Hospital** on interpretable machine-learning models for successful ICU extubation (whether a patient can remain safely off invasive ventilatory support) and length of stay.
+I am pursuing research opportunities for 2027 in interpretable and trustworthy machine learning, particularly at the intersection of AI and biomedicine.
 
-The project has grown from an initial predictive-modelling study into a longer-term effort to determine what would make such a system trustworthy enough for real clinical use. Current work focuses on stronger patient-level validation, interpretability, uncertainty and failure-mode analysis while preserving meaningful clinician oversight. We are working towards **publication and eventual clinical deployment**.
+## Research
 
-*Ongoing collaboration; code and manuscript are not public yet.*
+### Clinical AI and decision support — National University of Singapore × Singapore General Hospital
 
-### Frontier-Model Cooperation & Steerability — Game Theory & Evolutionary Algorithms
+*Ongoing research collaboration · Advisors: Prahlad Vadakkepat and Sophia Chew*
 
-**First-author work in progress**
+I work with ICU clinicians on machine learning for extubation readiness, reintubation risk, and ICU length of stay using longitudinal electronic health records and ventilator measurements.
 
-I am continuing a project that began in my Master's course on game theory and evolutionary algorithms at **Stevens Institute of Technology**, now under the supervision of the professor who taught the course and with the goal of developing it towards publication.
+The research investigates not only whether clinical outcomes can be predicted, but also whether predictions provide information beyond the care team's existing decisions. It combines patient-grouped and temporal validation, leakage audits, calibration, decision-curve analysis, conditional-independence testing, and causal inference. The goal is clinical AI that offers a meaningful second opinion rather than simply reproducing existing clinical practice.
 
-The project studies how frontier language models behave in repeated strategic interactions using iterated Prisoner’s Dilemma experiments, behavioural strategy classification and evolutionary dynamics. The question I find most interesting is whether seemingly small differences in model behaviour or prompt framing can become qualitatively different population dynamics once many AI agents interact and are selected on performance, and how that changes the threat profile of multi-agent deployments.
+*Manuscript in preparation; patient-level data, manuscript, and unpublished results are not publicly shared here.*
 
-*Work in progress; code and manuscript are not yet public.*
+### [NeuroState — Gradient-Isolated Boundary Learning for Interpretable EEG Transformers](https://github.com/Yogarajan12/neurostate)
 
-## Repositories
+*First-author peer-reviewed paper · IEEE MLSP 2026 · Advisor: Hong Man*
 
-### [NeuroState: Gradient-Isolated Boundary Learning for Interpretable EEG Transformers](https://github.com/Yogarajan12/neurostate)
+Developed a multi-resolution EEG transformer whose learned changepoint module conditions attention. Across 11 controlled interventions, a three-phase gradient-isolation curriculum was the only tested approach that prevented auxiliary boundary-head collapse. The model achieved cross-subject seizure detection AUROC of 0.924 ± 0.014 on CHB-MIT over five seeds.
 
-**First-author paper · IEEE MLSP 2026**
+**Takeaway:** Successful classification training does not guarantee meaningful internal explanations. Independent controls are needed to establish what an interpretability mechanism actually learns; evidence for physiological transition localization remains limited.
 
-NeuroState asks a reliability question about interpretability itself: **can an auxiliary mechanism appear to train successfully while learning almost nothing?** We found that an EEG transformer's boundary head repeatedly collapsed to near-constant outputs despite the primary task continuing to learn. Across **11 controlled interventions**, directional gradient isolation was the only tested intervention that clearly prevented this collapse.
+[IEEE Xplore](https://ieeexplore.ieee.org/document/11772615) · [Code](https://github.com/Yogarajan12/neurostate)
 
-The optimisation result is the main contribution. The physiological meaning of the resulting boundaries remains deliberately scoped as preliminary rather than being inferred from an interpretable-looking signal alone.
+### Mechanistic interpretability and reliable language-model monitoring — Algoverse AI Research Program
 
-[Accepted Manuscript](https://github.com/Yogarajan12/neurostate/blob/main/paper/NeuroState__Gradient_Isolated_Boundary_Learning_for_Interpretable_EEG_Transformers.pdf) · [Code](https://github.com/Yogarajan12/neurostate)
+*Team lead · Merit scholarship · 2026*
 
-### [Uncertainty-Aware Cancer Drug Response Prediction](https://github.com/Yogarajan12/conformal-drug-response)
+Led a three-person research team investigating the behavioral meaning and practical decision value of activation-based measurements in language models. The work connects representation geometry, activation probing, behavioral evaluation, and the distinction between predictive associations and causal mechanisms.
 
-**Course project · Data Acquisition, Modelling and Analysis: Deep Learning**
+This complements my biomedical research: internal measurements should be evaluated against the behavior they are intended to explain and the decisions they are intended to improve.
 
-Built a dual-encoder graph neural network for cancer drug-response prediction across **177K GDSC1 measurements**, reaching Pearson **r = 0.909**. I then used split conformal prediction to turn point estimates into statistically calibrated prediction intervals.
+*Two first-author workshop manuscripts submitted; titles, detailed results, and identifying repository links are withheld during anonymous review.*
 
-The broader question was one of **reliable self-reporting**: a strong prediction is much more useful in a high-stakes setting if the system can also communicate how much confidence we should place in it.
+### [RLHFless — Serverless Computing for Efficient RLHF](https://arxiv.org/abs/2602.22718v1)
 
-[Code](https://github.com/Yogarajan12/conformal-drug-response) · [Report](https://github.com/Yogarajan12/conformal-drug-response/blob/main/report/Sivakumar_Yogarajan_Project_Report.pdf)
+*AI Research in Summer (AIRS) Fellow · IntelliSys Lab, Stevens Institute of Technology · Advisor: Hao Wang*
 
-### [Diffusion-Based Uncertainty for Fetal Ultrasound](https://github.com/Yogarajan12/quality-gated-fetal-ultrasound)
+Contributed to experimental instrumentation of PPO and GRPO training pipelines using vLLM, FSDP, and Ray. The authored preprint reports up to 1.35× speedup and 44.8% cost reduction relative to VERL, illustrating how adaptive resource allocation can improve the efficiency of synchronous LLM alignment training.
 
-**Course project · Probabilistic Generative Modelling and Learning**
+[Authored preprint — arXiv:2602.22718v1](https://arxiv.org/abs/2602.22718v1). A substantially revised version was accepted at ACM SoCC 2026; I am acknowledged, rather than a co-author, in that version.
 
-Designed a quality-gated fetal-ultrasound classifier that could **abstain and defer uncertain cases to a human** rather than force a prediction. I tested diffusion reconstruction uncertainty as an independent quality signal alongside classifier confidence.
+## Selected research projects
 
-The most useful result was partly negative: although selective prediction worked, diffusion uncertainty itself ranked classification errors substantially worse than simpler uncertainty baselines and largely failed at out-of-distribution detection. I kept that failure in the conclusion because knowing which confidence signals *not* to trust is part of building a trustworthy deferral system.
+### Biomedical machine learning and uncertainty
 
-[Code](https://github.com/Yogarajan12/quality-gated-fetal-ultrasound) · [Report](https://github.com/Yogarajan12/quality-gated-fetal-ultrasound/blob/main/report/Sivakumar_Yogarajan_Project_Report.pdf)
+| Project | Research contribution and takeaway |
+| --- | --- |
+| [Uncertainty-aware fetal ultrasound classification](https://github.com/Yogarajan12/quality-gated-fetal-ultrasound) | Combined CNN confidence and diffusion reconstruction uncertainty on 12,400 images with patient-level splits. Selective prediction achieved 99.14% accuracy at 81.52% coverage, but diffusion uncertainty alone performed near chance at error detection. Sophisticated uncertainty signals require domain-specific validation. |
+| [Conformal prediction for cancer drug response](https://github.com/Yogarajan12/conformal-drug-response) | Combined molecular graphs and gene expression using a GNN on 177,310 GDSC1 measurements. Split conformal intervals achieved approximately 90% empirical coverage at a 90% target, versus 48.6% for MC dropout. Reliable uncertainty is a separate requirement from accurate point predictions. |
+| [Interpretable gait analysis under bracing conditions](https://github.com/Yogarajan12/gait-bracing-classification) | Compared random forests, HMMs, attention LSTMs, and spatiotemporal graph networks on 300 gait cycles, using state sequences and saliency to examine biomechanical patterns. Architectural complexity did not necessarily improve generalization in this data-limited setting. |
+| Interpretable and deep models for clinical prediction | Led a three-person comparative study spanning heart disease risk, retinal imaging, and drug-review sentiment using SHAP, Grad-CAM, and token attributions. Simpler and hybrid models can offer competitive performance with different trade-offs in transparency and computational cost. |
 
-### [Calibrated Clinical Scheduling — No-Show Prediction & Overbooking Optimisation](https://github.com/Yogarajan12/clinic-overbooking-optimization)
+### Decision-making and behavioral evaluation
 
-**Course project · Applied Modelling and Optimization**
+| Project | Research contribution and takeaway |
+| --- | --- |
+| [Clinical scheduling under uncertainty](https://github.com/Yogarajan12/clinic-overbooking-optimization) | Combined gradient boosting, Poisson-binomial modeling, and constrained optimization to compare 12 clinic overbooking policies. The analysis exposed how probability miscalibration and cost assumptions can distort downstream decisions, motivating evaluation of reliability, operational costs, and fairness together. |
+| Behavioral evaluation of LLM agents | Studied 950 iterated Prisoner's Dilemma games using evolutionary game theory and scripted behavioral interventions. Passive observations can conceal different strategies, making controlled interventions valuable for behavioral evaluation and multi-agent safety. |
 
-Combined patient-specific no-show prediction with a constrained overbooking optimiser, then stress-tested policies for **cost, overflow risk, calibration, distribution shift and subgroup fairness** across more than 8.6M simulated slot outcomes.
+## Competitions
 
-One of the more useful lessons was that the lowest-cost policy was not automatically the most patient-centred or fairest, and the predictive model itself exposed a meaningful calibration gap. The project therefore became less about finding a single "optimal" schedule and more about making uncertainty, service-level constraints and fairness explicit in the decision rule.
+**First Place — Explainable ML Prediction Challenge, Intuit AI/ML Hackathon, New York City Tech Week (2026)**
 
-[Code](https://github.com/Yogarajan12/clinic-overbooking-optimization) · [Report](https://github.com/Yogarajan12/clinic-overbooking-optimization/blob/main/report/project_report.pdf)
+Developed a survival-analysis-based lending framework for small-business loan decisions under selective labels. The approach combined uncertainty calibration, expected-value decision-making, and causal counterfactual estimation. On the labeled validation region, the policy achieved $2.62M in profit versus $0.56M for approving all applicants; semi-synthetic tests showed an 86% reduction in counterfactual estimation error compared with naive perturbation.
 
-### [Interpretable Multivariate Gait Modelling](https://github.com/Yogarajan12/gait-bracing-classification)
+The challenge reinforced a central theme of my research: predictive accuracy alone is not a sufficient measure of decision quality.
 
-**Course project · Pattern Recognition and Classification**
+Other recognition: Provost Master's Scholarship (Stevens), Algoverse Merit Scholarship, and AI Research in Summer Fellowship (Stevens).
 
-Compared **Random Forests, Hidden Markov Models, attention-based LSTMs and Spatio-Temporal Graph Convolutional Networks** for classifying joint-angle dynamics under different bracing conditions, including subject-level generalisation tests.
+## Research methods
 
-Beyond classification performance, I used feature importance, hidden-state structure, gradient-based saliency and temporal attention to ask whether predictions could be related back to recognisable biomechanical patterns; such as which joints and phases of the gait cycle carried the discriminative signal.
+- **Interpretability:** interpretable-by-design architectures, activation probing, representation analysis, SHAP, SAGE, Integrated Gradients, Grad-CAM, concept-based analysis, and controlled ablations.
+- **Reliability and uncertainty:** conformal prediction, selective prediction, calibration, ensemble methods, out-of-distribution evaluation, and model monitoring.
+- **Statistics and causal inference:** survival analysis, conditional-independence testing, inverse-propensity weighting, counterfactual estimation, double machine learning, target trial emulation, and bootstrap inference.
+- **Experimental design:** patient-grouped and nested cross-validation, temporal validation, leakage audits, null controls, synthetic ground-truth experiments, and decision-curve analysis.
+- **Computational tools:** Python, PyTorch, PyTorch Geometric, scikit-learn, Hugging Face Transformers, MNE, RDKit, vLLM, FSDP, Ray, Git, and Docker.
 
-[Code](https://github.com/Yogarajan12/gait-bracing-classification) · [Report](https://github.com/Yogarajan12/gait-bracing-classification/blob/main/report/Sivakumar_Yogarajan_CPE646_Project_Report.pdf)
+## Education and background
 
-## Recent research
+**Stevens Institute of Technology** — M.S. in Computer Engineering, AI Specialization (2026), GPA 3.81/4.00; Graduate Certificate in AI for Engineering, GPA 4.00/4.00.
 
-### Mechanistic Interpretability of Reasoning Models
+**National University of Singapore** — B.Eng. in Electrical Engineering (Honors), 2024.
 
-**First-author paper · completed September 2026 · under double-blind workshop review**
-
-Completed an empirical AI alignment and mechanistic-interpretability project testing how much confidence we should place in simple activation-space descriptions of model behaviour.
-
-The work compared independently reconstructed representation directions, reasoning versus final-answer activations, behavioural measurement, predictive adequacy and causal interventions. A recurring lesson was that **reproducibility is not the same thing as mechanism**: a representation can be strikingly stable while still being incomplete or sensitive to how it is constructed.
-
-*The manuscript and identifying repository link are withheld while double-blind review is ongoing.*
-
-## Collaborative research
-
-### [RLHFless: Serverless Computing for Efficient RLHF](https://arxiv.org/abs/2602.22718)
-
-Co-authored work on serverless infrastructure for reinforcement learning from human feedback. RLHFless addresses wasted compute from repeated prefill, changing response lengths and static resource allocation during synchronous RLHF training, achieving up to **1.35× speedup and 44.8% lower cost** in the reported experiments.
-
-My contribution was primarily to the experimental side of the project, running evaluations and validating that the reported results held consistently across the tested settings, during a summer **AI Research Fellowship at the Stevens Institute for Artificial Intelligence and Research**. Now under review for ACM Symposium on Cloud Computing 2026.
-
-[Paper — arXiv:2602.22718](https://arxiv.org/abs/2602.22718)
-
-## Other work
-
-- **Auditing Model Interpretability and Robustness** — compared statistical and deep-learning models across tabular, imaging and language-based clinical tasks using feature attribution, attention analysis and targeted model editing. The central question was when additional model complexity buys enough predictive value to justify the corresponding loss of transparency.
-
-- **Manufacturing Anomaly Detection & Data Quality** — developed confident-learning and Gaussian-mixture anomaly-detection pipelines for semiconductor sensor data at **Infineon Technologies**, treating mislabelling and distribution anomalies as reliability problems rather than noise to average over.
-
-## Background
-
-**M.S. Computer Engineering, AI Specialisation**  
-Stevens Institute of Technology, 2026 · Provost Scholarship
-
-**B.Eng. Electrical Engineering (Honours)**  
-National University of Singapore, 2024
-
-Previous research and industry roles include the **Algoverse AI Research Program**, an **AI Research Fellowship** at the Stevens Institute for Artificial Intelligence and Research, a **Research Assistantship** at the National University of Singapore's Control, Intelligent Systems & Robotics group, and a **Machine Learning & Data Analytics Internship** at Infineon Technologies Singapore.
+I worked as a Machine Learning and Data Analytics Intern at Infineon Technologies, back in 2022, developing label-quality audits and anomaly detection for semiconductor product test data.
