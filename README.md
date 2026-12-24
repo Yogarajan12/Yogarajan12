@@ -47,7 +47,7 @@ Contributed to instrumentation and experimental evaluation of PPO and GRPO pipel
 | [Healthcare AI: statistical ML vs. deep learning](https://github.com/Yogarajan12/healthcare-ml-vs-dl) | Compared models across tabular records, retinal images and patient reviews. A follow-up audit exposed leakage; corrected pipelines are available, with real-data reruns pending. |
 | [Clinical scheduling: risk-aware optimization](https://github.com/Yogarajan12/clinic-overbooking-optimization) | Compared 12 overbooking policies and examined how miscalibration, cost assumptions and fairness affect downstream decisions. |
 | [Gait biomechanics: interpretable classification](https://github.com/Yogarajan12/gait-bracing-classification) | On 300 gait cycles from 10 subjects, simpler models performed strongly under leave-one-subject-out testing while a graph model overfit. |
-| LLM agents: evolutionary game theory (code release pending) | Analyzed 950 repeated Prisoner's Dilemma games and 40 scripted probes. Strategy labels were ambiguous in most trajectories; robustness checks identified a framing-related shift in Claude's behavior but showed that the simulated evolutionary outcome depends on labeling and unobserved payoffs. |
+| [LLM agents: evolutionary game theory](https://github.com/Yogarajan12/llm-evolutionary-game-theory) | Analyzed 950 repeated Prisoner's Dilemma games and 40 scripted probes. Strategy labels were ambiguous in most trajectories; robustness checks identified a framing-related shift in Claude's behavior but showed that the simulated evolutionary outcome depends on labeling and unobserved payoffs. |
 
 ## Recognition
 
