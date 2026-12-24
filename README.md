@@ -1,70 +1,108 @@
 # Yogarajan Sivakumar
 
-**AI Researcher | Interpretable & Trustworthy ML | Causal & Decision-Focused ML | Biomedical AI**
+**AI Researcher | Explainable & Interpretable AI | Trustworthy ML | Causal & Decision-Focused ML | Biomedical AI**
 
-[CV (PDF)](research/Yogarajan_Sivakumar_CV.pdf) · [Google Scholar](https://scholar.google.com/citations?user=TwdX-04AAAAJ&hl=en) · [OpenReview](https://openreview.net/profile?id=%7EYogarajan_Sivakumar1) · [LinkedIn](https://www.linkedin.com/in/yogarajan-sivakumar/)
+[Google Scholar](https://scholar.google.com/citations?user=TwdX-04AAAAJ&hl=en) · [OpenReview](https://openreview.net/profile?id=%7EYogarajan_Sivakumar1) · [LinkedIn](https://www.linkedin.com/in/yogarajan-sivakumar/)
 
-I am applying to **Fall 2027 PhD programs**. My research asks how we can determine what machine learning models actually learn, whether their internal representations and explanations reflect meaningful concepts, and when their predictions can reliably inform decisions under uncertainty.
+I am applying to **Fall 2027 PhD programs**. My research asks how we can determine what machine learning models actually learn, whether their internal representations and explanations reflect meaningful concepts, and when their predictions can reliably inform decisions under uncertainty. Working with clinicians on intensive care prediction models taught me that high predictive performance is not sufficient: a model can appear accurate because it learns patterns in the clinical decision-making process rather than the patient's underlying physiological condition.
 
-I am particularly interested in **mechanistic and concept-based interpretability**, **causal inference and decision-focused learning**, and **uncertainty quantification and reliable model evaluation**. I study these questions across clinical records, physiological time series, medical imaging, and large language models, combining controlled experiments and leakage audits with patient-grouped validation, calibration, and evaluation of downstream decisions.
+My research interests center on four closely connected directions:
+
+- **Explainable AI (XAI) and interpretable machine learning:** Developing intrinsically interpretable models and evaluating post-hoc explanations, concept-based and mechanistic interpretability, representation learning, and the relationship between learned concepts and observable model behavior. I am particularly interested in testing explanation faithfulness through controlled interventions, counterfactuals, and negative controls rather than relying solely on plausible explanations or visualization.
+- **Causal inference and decision-focused machine learning:** Understanding how confounding, selective labels, informative missingness, and clinical workflow affect observational data; distinguishing predictive associations from causal effects; and developing models that support intervention, risk assessment, and decision-making under explicit assumptions and constraints.
+- **Trustworthy and robust machine learning:** Studying uncertainty quantification, probabilistic prediction, calibration, conformal prediction, selective prediction, distribution shift, shortcut learning, fairness, and reliable evaluation. I am interested in learning representations that generalize across populations, institutions, and acquisition settings, and in determining when a model should abstain or defer to a domain expert.
+- **Biomedical AI and multimodal learning:** Applying these questions to longitudinal electronic health records, physiological time series (particularly EEG and other biosignals), medical imaging, molecular graphs, and gene expression. I aim to develop physiologically grounded representations, data-efficient statistical and generative models, and multimodal biomedical foundation models, and clinically meaningful validation protocols in collaboration with domain experts.
+
+Across these directions, I combine methodological development with explicit tests of what a model has learned, where its assumptions hold, and how uncertainty changes downstream decisions. My work on large language models extends the same questions to internal representations, behavioral evaluation, and scalable post-training.
 
 ## Research and publications
 
 ### [NeuroState: Gradient-Isolated Boundary Learning for Interpretable EEG Transformers](https://github.com/Yogarajan12/neurostate)
 
-**First author · IEEE MLSP 2026 (published)** · Stevens Institute of Technology
+**First author · IEEE MLSP 2026 (published)** · M.S. Research Capstone, Stevens Institute of Technology
 
-Developed an EEG transformer with a dedicated module for learning transitions in brain activity. In 11 controlled interventions, gradient isolation was the only tested approach that prevented the auxiliary module from collapsing to a nearly constant output. Across five seeds, the model achieved **0.924 ± 0.014 AUROC** in cross-subject seizure detection and **0.596 ± 0.018 Cohen's κ** in sleep staging. Controlled analyses distinguish evidence for noncollapsed representations from the open problem of validating physiological transition localization.
+Developed an interpretable, multiresolution EEG transformer to study how neural networks represent changes in brain activity, rather than simply classifying a recording as a particular state. The motivation is that the timing and meaning of physiological transitions matter in applications such as seizure monitoring and sleep analysis. I designed a boundary-learning module that shapes the model's attention and investigated why the auxiliary output could collapse to a nearly constant signal even while classification remained effective.
+
+Across 11 controlled interventions, gradient isolation—temporarily blocking the classification gradient from reaching the boundary module during its formation—was the only tested approach that prevented collapse. Across five seeds, NeuroState achieved **0.924 ± 0.014 AUROC** on cross-subject seizure detection (CHB-MIT) and **0.596 ± 0.018 Cohen's κ** on the evaluated Sleep-EDF sleep-staging subset. I used controlled ablations, shuffled-input controls, concept-based interpretability (TCAV), and spectral analysis to examine the meaning of the learned signals. The work identifies an architectural failure mode that conventional prediction metrics can miss and motivates a distinction between learning a noncollapsed representation and validating whether it marks a real physiological transition.
 
 [Paper](https://doi.org/10.1109/MLSP68619.2026.11772615) · [Code, results, and reproducibility](https://github.com/Yogarajan12/neurostate)
 
 ### When Role Representations Diverge from Persona Enactment: The Assistant Axis in a Reasoning Model
 
-**First author · ANTHROLOGOS Workshop at AAAI 2027 (accepted; camera-ready pending)** · Algoverse AI Research Program
+**First author · ANTHROLOGOS Workshop at AAAI 2027 (accepted; camera-ready pending)** · Team Lead, Algoverse AI Research Program · **Algoverse Merit Scholarship**
 
-Led a mechanistic interpretability study comparing **DeepSeek-R1-Distill-Llama-8B** and **Llama-3.1-8B-Instruct**. Across 275 prompted roles and 240 question IDs, independently estimated assistant-axis role scores in DeepSeek were strongly correlated (r = 0.977). Yet on 96 matched role–question pairs, human raters found that Llama sustained the requested persona in **93/96** answers, compared with **4/96** for DeepSeek. This separates reproducible internal role representations from observable role enactment.
+Led a mechanistic interpretability study investigating whether a reproducible direction in an LLM's internal activations actually measures the behavior attributed to it. We compared **DeepSeek-R1-Distill-Llama-8B** and **Llama-3.1-8B-Instruct**, examining the assistant axis, a direction that contrasts the default assistant with other prompted roles. In DeepSeek, I reconstructed role representations across 275 roles and 240 question IDs and tested their robustness across independent question sets, using activation analysis, PCA, geometric negative controls, and response-length adjustment.
+
+Independently estimated role scores in DeepSeek were strongly correlated (**r = 0.977**), but in a model-masked human evaluation of 96 matched role–question pairs, Llama sustained the requested persona in **93/96** answers compared with **4/96** for DeepSeek. Adjusting for response length also reduced the DeepSeek correlation to 0.878. Together, these findings show why reproducibility of an internal representation is not sufficient evidence that it captures the intended behavioral concept. The research informs the design of more valid interpretability probes and behavioral evaluation protocols for foundation models.
 
 ### Clinical AI and decision support
 
 **Computational modeling lead · Former NUS Research Assistant; continuing research collaboration** · National University of Singapore × Singapore General Hospital
 
-Lead modeling, statistical analysis, and validation for extubation readiness, reintubation risk, and ICU length of stay from longitudinal clinical records. Develop leakage audits, patient-grouped and temporal validation, calibration, and decision-focused evaluation to distinguish physiological signals from clinical workflow effects. A central question is whether predictions capture patients' clinical state or reproduce decisions already made by clinicians.
+Lead the computational modeling, statistical analysis, and validation for extubation readiness, reintubation risk, and ICU length of stay using longitudinal electronic health records, including vital signs, ventilator measurements, laboratory results, and medication records. Extubation decisions depend on clinical judgment as well as the patient's physiology, which makes this an important setting for studying whether a model can provide genuinely new information rather than reproducing decisions clinicians have already made.
+
+My work includes multimodal feature engineering, patient-grouped out-of-fold model stacking, temporal hold-out evaluation, calibration, and audits of timestamps and features generated by clinical actions. I investigate how selection into clinical decisions and the timing of measurements can produce misleading performance estimates, using conditional-independence tests, permutation controls, grouped attribution, and ablation to examine the information carried by patient-state and care-process variables.
+
+The broader goal is to develop actionable, interpretable clinical prediction systems that separate physiological information from healthcare workflow, report uncertainty appropriately, and are evaluated against the decisions they are intended to support. This work has shaped my interest in causal machine learning, clinical informatics, and trustworthy AI in collaboration with clinicians.
 
 ### [RLHFless: Serverless Computing for Efficient RLHF](https://arxiv.org/abs/2602.22718v1)
 
-**Co-authored arXiv v1 preprint · AIRS Research Fellow** · IntelliSys Lab, Stevens Institute of Technology
+**Co-authored arXiv v1 preprint · AIRS Research Fellow · AIRS Fellowship** · IntelliSys Lab, Stevens Institute of Technology
 
-Contributed PPO/GRPO pipeline instrumentation, implementation, and performance evaluation using vLLM, FSDP, and Ray. The team's arXiv v1 reports up to **1.35× speedup and 44.8% lower cost** relative to VERL.
+Contributed to a research collaboration on making reinforcement learning from human feedback (RLHF) more computationally efficient. LLM post-training alternates between generating responses and updating model parameters; workloads vary as response lengths change, leaving expensive compute resources idle under conventional static resource allocation. I contributed PPO/GRPO pipeline instrumentation, implementation, experiments, and performance analysis using vLLM, FSDP, and Ray.
 
-## Recognition
+The team's serverless framework investigates elastic resource allocation and reducing redundant computation during synchronous RLHF. Across the reported physical testbed and large-scale simulated-cluster experiments, the arXiv v1 preprint reports up to **1.35× speedup and 44.8% lower cost** relative to VERL. The work connects my interests in LLM alignment and evaluation with the practical infrastructure required to run scalable and reproducible post-training experiments.
+
+## Competitions
 
 **First Place — Intuit Explainable ML Prediction Challenge, NYC Tech Week 2026**
 
-In a two-person team (The Prior Distribution), built a discrete-time survival modeling framework for lending decisions with selective labels, censoring, and informative missingness. Developed counterfactual intervention estimates that account for deterministic feature relationships and audited support for causal predictions. On a semi-synthetic benchmark with known intervention effects, the estimator reduced MAE from **0.130 to 0.018** versus naive feature perturbation.
+In a two-person team (The Prior Distribution), built a discrete-time survival modeling framework for lending decisions where repayment outcomes were available only for previously approved, matured loans. I focused on the statistical problems introduced by selective labels, censoring, confounding, and informative missingness, and on connecting model predictions to an explicit profit-based decision policy rather than optimizing classification accuracy alone. We evaluated inverse-propensity weighting as an overlap diagnostic, calibrated predicted risk, and constructed counterfactual intervention estimates that account for deterministic relationships between features.
+
+On a semi-synthetic benchmark with known intervention effects, the estimator reduced MAE from **0.130 to 0.018** versus naive feature perturbation. This project illustrates how causal reasoning, survival analysis, explainability, and decision-focused evaluation can address real problems created by the process through which data are collected.
 
 [Technical writeup (PDF)](research/Intuit_Technical_Writeup.pdf) · [Official challenge and problem context](https://github.com/intuit/intuit-techweek-nyc-hackathon-2026) · [Event](https://partiful.com/e/EstgcJd2gxjOPGIbPHmv)
-
-Algoverse Merit Scholarship · AIRS Fellowship · Stevens Provost Master's Scholarship
 
 ## Selected research projects
 
 | Project | Research contribution |
 | --- | --- |
-| [Fetal ultrasound — selective prediction](https://github.com/Yogarajan12/quality-gated-fetal-ultrasound) | On 12,400 images, selective prediction achieved **99.14% accuracy at 81.52% coverage**. Compared uncertainty signals and identified where augmentation ensembles outperform diffusion reconstruction for detecting classification errors. |
-| [Cancer drug response — conformal prediction](https://github.com/Yogarajan12/conformal-drug-response) | Combined molecular graph neural networks and gene expression across 177,310 measurements; compared **90.2% vs. 48.6% empirical coverage** for conformal intervals and MC dropout at a 90% target, and examined reliability across subgroups. |
-| [Clinical scheduling — risk-aware optimization](https://github.com/Yogarajan12/clinic-overbooking-optimization) | Evaluated 12 overbooking policies to quantify how risk calibration, cost assumptions, and fairness affect downstream scheduling decisions. |
-| [LLM agents — evolutionary game theory](https://github.com/Yogarajan12/llm-evolutionary-game-theory) | Analyzed 950 retained repeated games and 40 scripted probes; identified framing-associated behavioral shifts in Claude and tested how strategy-label ambiguity and payoff assumptions change evolutionary conclusions. |
+| [Fetal ultrasound — selective prediction](https://github.com/Yogarajan12/quality-gated-fetal-ultrasound) | Investigated how a medical image classifier can identify difficult cases and defer them to a human expert rather than force a prediction. Combined an ImageNet-pretrained ResNet-18 with a diffusion reconstruction-variance score and a validation-calibrated deferral gate on 12,400 images. Accepted-case accuracy reached **99.14% at 81.52% coverage** (vs. 95.50% without deferral). Compared softmax confidence, MC dropout, augmentation ensembles, and an out-of-domain diffusion prior: augmentation ensembles achieved error-detection AUROC of 0.905 versus 0.475 for diffusion. This helps identify which uncertainty signals are useful for selective prediction and why generative-model uncertainty must be validated in the target clinical domain. |
+| [Cancer drug response — conformal prediction](https://github.com/Yogarajan12/conformal-drug-response) | Studied uncertainty-aware drug sensitivity prediction for precision oncology, fusing molecular graph convolutional networks with cell-line gene expression across 177,310 GDSC1 measurements. The point predictor obtained Pearson r = 0.909 on the reported random drug–cell-line-pair split. Compared residual-based conformal intervals, MC dropout, and deep ensembles; at a 90% nominal target, conformal intervals achieved **90.2% empirical coverage** versus 48.6% for MC dropout. Examined interval width and uneven coverage across prediction ranges, connecting model uncertainty to the reliability of prioritizing drug–cell-line experiments. |
+| [Clinical scheduling — risk-aware optimization](https://github.com/Yogarajan12/clinic-overbooking-optimization) | Studied whether individual no-show predictions can inform clinic scheduling while balancing clinician utilization, patient waiting time, and overflow risk. Built an ensemble risk model with chronological validation, compared probability calibration methods, and used SHAP and logistic coefficients to examine risk factors. Developed a Poisson-binomial cost formulation with service-level constraints and compared **12 scheduling policies across 719 held-out sessions** in simulation. Cost sensitivity, calibration audits, and subgroup fairness analyses reveal how the quality of predicted probabilities and the assumptions of the decision model affect operational trade-offs. |
+| [LLM agents — evolutionary game theory](https://github.com/Yogarajan12/llm-evolutionary-game-theory) | Investigated whether cooperative behavior observed in individual LLM interactions translates into stable population-level strategies. Evaluated GPT-4o and Claude Sonnet in 1,000 iterated Prisoner's Dilemma games (950 retained) and 40 scripted probes; compared action trajectories with canonical strategies and simulated replicator dynamics. Under opponent- and date-matched comparisons, Claude's cooperation was 5.90 percentage points higher in cybersecurity than business framing. Tie-aware strategy assignment and payoff sensitivity analysis distinguish robust behavioral patterns from conclusions that depend on how strategies and unobserved payoffs are modeled. The repository includes a reproducible offline replay of the archived experiments. |
 
 [Additional research and graduate projects](https://github.com/Yogarajan12?tab=repositories)
 
+## Additional experience
+
+- **ML & Data Analytics Intern, Infineon Technologies (Singapore):** Developed a label-quality and anomaly-detection pipeline using Cleanlab for semiconductor production test data, motivating my interest in the effect of data quality on model reliability.
+- **B.Eng. Design Capstone, National University of Singapore:** Led a speech emotion recognition team and focused on generative domain generalization using variational autoencoders to address differences across speech datasets.
+- **Undergraduate Researcher, National University of Singapore (UROP):** Investigated portable GPU computation and parallel reductions using C++, SYCL, and OpenCL.
+
 ## Education
 
-**M.S. Computer Engineering (AI specialization)** · Stevens Institute of Technology · 2026 · 3.81/4.00  
+**M.S. Computer Engineering (AI specialization)** · Stevens Institute of Technology · 2026 · 3.81/4.00 · **Stevens Provost Master's Scholarship**  
 **Graduate Certificate in AI for Engineering** · Stevens Institute of Technology · 4.00/4.00  
 **B.Eng. Electrical Engineering (Honours)** · National University of Singapore · 2024
 
 ## Methods and tools
 
-**Methods:** Activation probing, concept-based interpretability (TCAV), SHAP/SAGE, controlled ablations, uncertainty quantification, calibration, conformal and selective prediction, survival analysis, causal inference, gradient boosting, leakage audits, and decision-focused evaluation.
+The following methods and tools reflect my research, graduate projects, undergraduate research, and industry experience.
 
-**Tools:** Python, PyTorch, scikit-learn, PyTorch Geometric, Hugging Face Transformers, MNE, RDKit, Cleanlab, Streamlit, vLLM, FSDP, and Ray.
+### Research methods
+
+- **Explainable and interpretable AI:** SHAP (local/global, grouped, and interventional attribution), SAGE, LIME, Integrated Gradients, TCAV (concept activation vectors), feature importance, coefficient analysis, gradient-based saliency, attention analysis, activation probing, representation geometry, PCA, UMAP, controlled ablations, and negative controls.
+- **Causal and statistical machine learning:** Causal assumptions and counterfactual estimation, confounding and selection-bias audits, propensity-score estimation, inverse-propensity weighting, cross-fitted augmented inverse-probability weighting, conditional-independence and permutation tests, explainable boosting models, discrete-time survival modeling, censoring, informative missingness, and Bayesian classification.
+- **Uncertainty, robustness, and evaluation:** Split-conformal prediction, residual-based prediction intervals, MC dropout, deep ensembles, augmentation ensembles, selective prediction and deferral, empirical marginal and subgroup coverage, calibration (isotonic regression and Platt scaling), Brier score, risk-coverage analysis, expected calibration error, ROC/precision-recall analysis, bootstrap confidence intervals, sensitivity analysis, patient-grouped and temporal validation, leakage audits, domain generalization, and subgroup fairness evaluation.
+- **Deep learning and representation learning:** Transformers and attention, CNNs (including ResNet and 3D CNNs), MLPs, LSTMs and attention-enhanced recurrent networks, graph convolutional networks, spatio-temporal graph convolutional networks, hidden Markov models, transfer learning, diffusion models (DDPM/DDIM), variational autoencoders, multimodal feature fusion, and molecular graph featurization.
+- **Biomedical and clinical machine learning:** Longitudinal EHR analysis, physiological time-series modeling, EEG preprocessing and spectral features, sleep staging, seizure detection, ICU risk prediction, ultrasound classification, drug sensitivity modeling, gene-expression analysis, gait biomechanics, and speech/audio feature extraction.
+- **Classical ML and data quality:** Logistic regression, random forests, support vector machines, gradient boosting (XGBoost, LightGBM, CatBoost), model stacking, out-of-fold predictions, hyperparameter search, anomaly detection, noisy-label identification, and imbalanced classification.
+- **Decision analysis and AI agents:** Expected-cost optimization, Poisson-binomial distributions, Monte Carlo simulation, dynamic programming, constrained optimization, service-level constraints, policy comparison, fairness and cost sensitivity, evolutionary game theory, replicator dynamics, repeated-game experiments, LLM behavioral evaluation, human annotation protocols, reinforcement learning from human feedback, PPO, and GRPO.
+
+### Software and computing
+
+- **Programming and research workflows:** Python, C/C++, NumPy, pandas, SciPy, Matplotlib, Seaborn, Jupyter, Google Colab, Git/GitHub, Linux, and Streamlit.
+- **Machine learning and interpretation:** PyTorch, PyTorch Geometric, TensorFlow/Keras, scikit-learn, XGBoost, LightGBM, CatBoost, SHAP, Captum, InterpretML, Cleanlab, Hugging Face Transformers, and Diffusers.
+- **Clinical, causal, molecular, and signal analysis:** lifelines, EconML, MNE-Python, ruptures, RDKit, Therapeutics Data Commons, OpenCV, and HDF5.
+- **LLM systems, accelerated and embedded computing:** vLLM, FSDP, Ray, VERL, Hugging Face model tooling, CUDA, SYCL, OpenCL, GPU profiling and parallel programming, and Raspberry Pi.
