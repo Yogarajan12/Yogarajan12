@@ -25,7 +25,7 @@ Developed an interpretable, multiresolution EEG transformer to study how neural 
 
 Across 11 controlled interventions, gradient isolation—temporarily blocking the classification gradient from reaching the boundary module during its formation—was the only tested approach that prevented collapse. Across five seeds, NeuroState achieved **0.924 ± 0.014 AUROC** on cross-subject seizure detection (CHB-MIT) and **0.596 ± 0.018 Cohen's κ** on the evaluated Sleep-EDF sleep-staging subset. I used controlled ablations, shuffled-input controls, concept-based interpretability (TCAV), and spectral analysis to examine the meaning of the learned signals. The work identifies an architectural failure mode that conventional prediction metrics can miss and motivates a distinction between learning a noncollapsed representation and validating whether it marks a real physiological transition.
 
-[Paper](https://doi.org/10.1109/MLSP68619.2026.11772615) · [Code, results, and reproducibility](https://github.com/Yogarajan12/neurostate)
+[Paper (accepted manuscript PDF)](https://github.com/Yogarajan12/neurostate/blob/main/paper/NeuroState_MLSP2026_accepted.pdf) · [IEEE Xplore](https://doi.org/10.1109/MLSP68619.2026.11772615) · [Code, results, and reproducibility](https://github.com/Yogarajan12/neurostate)
 
 ### Explainable and trustworthy clinical AI, causal machine learning, and decision support
 
