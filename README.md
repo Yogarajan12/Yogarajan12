@@ -21,6 +21,8 @@ Across these directions, I combine methodological development with explicit test
 
 **First author · IEEE MLSP 2026 (published)** · M.S. Research Capstone, Stevens Institute of Technology
 
+**Authors:** Yogarajan Sivakumar, [Hong Man](https://www.stevens.edu/profile/hman)
+
 Developed an interpretable, multiresolution EEG transformer to study how neural networks represent changes in brain activity, rather than simply classifying a recording as a particular state. The motivation is that the timing and meaning of physiological transitions matter in applications such as seizure monitoring and sleep analysis. I designed a boundary-learning module that shapes the model's attention and investigated why the auxiliary output could collapse to a nearly constant signal even while classification remained effective.
 
 Across 11 controlled interventions, gradient isolation—temporarily blocking the classification gradient from reaching the boundary module during its formation—was the only tested approach that prevented collapse. Across five seeds, NeuroState achieved **0.924 ± 0.014 AUROC** on cross-subject seizure detection (CHB-MIT) and **0.596 ± 0.018 Cohen's κ** on the evaluated Sleep-EDF sleep-staging subset. I used controlled ablations, shuffled-input controls, concept-based interpretability (TCAV), and spectral analysis to examine the meaning of the learned signals. The work identifies an architectural failure mode that conventional prediction metrics can miss and motivates a distinction between learning a noncollapsed representation and validating whether it marks a real physiological transition.
@@ -30,6 +32,8 @@ Across 11 controlled interventions, gradient isolation—temporarily blocking th
 ### Explainable and trustworthy clinical AI, causal machine learning, and decision support
 
 **Computational modeling lead · Former NUS Research Assistant; continuing research collaboration** · National University of Singapore × Singapore General Hospital | Duke-NUS Medical School
+
+**Advisors:** [Prahlad Vadakkepat](https://cde.nus.edu.sg/ece/staff/prahlad-vadakkepat/), [Tsong Huey Sophia Chew](https://www.duke-nus.edu.sg/directory/detail/chew-tsong-huey-sophia)
 
 Lead computational research on extubation readiness, reintubation risk, and ICU length of stay using longitudinal, multimodal electronic health records (EHRs), including vital signs, ventilator measurements, laboratory results, and medications. My central research question concerns the **explainability, interpretability, and trustworthiness of clinical machine learning**: do prediction models learn about patients' underlying physiological condition or reproduce decisions clinicians have already made? A highly accurate model may provide little independent information at the bedside if it learns the care processes that also generate its training labels.
 
@@ -46,13 +50,17 @@ The broader contribution is a methodology for evaluating **whether clinical mode
 
 **First author · ANTHROLOGOS Workshop at AAAI 2027 (accepted; camera-ready pending)** · Team Lead, Algoverse AI Research Program · **Algoverse Merit Scholarship**
 
-Led a mechanistic interpretability study investigating whether a reproducible direction in an LLM's internal activations actually measures the behavior attributed to it. We compared **DeepSeek-R1-Distill-Llama-8B** and **Llama-3.1-8B-Instruct**, examining the assistant axis, a direction that contrasts the default assistant with other prompted roles. In DeepSeek, I reconstructed role representations across 275 roles and 240 question IDs and tested their robustness across independent question sets, using activation analysis, PCA, geometric negative controls, and response-length adjustment.
+**Authors:** Yogarajan Sivakumar, Parth Agarwal, [Thomas Jiralerspong](https://thomas.jiralerspong.com/), [Konstantinos Krampis](https://www.gc.cuny.edu/people/konstantinos-krampis)
+
+Led a mechanistic interpretability study building on Anthropic's [*The Assistant Axis: Situating and Stabilizing the Character of Large Language Models*](https://www.anthropic.com/research/assistant-axis). Our work investigates whether a reproducible direction in an LLM's internal activations actually measures the behavior attributed to it, extending the original investigation to reasoning models and testing the relationship between internal role representations and observable persona enactment. We compared **DeepSeek-R1-Distill-Llama-8B** and **Llama-3.1-8B-Instruct**, examining the assistant axis, a direction that contrasts the default assistant with other prompted roles. In DeepSeek, I reconstructed role representations across 275 roles and 240 question IDs and tested their robustness across independent question sets, using activation analysis, PCA, geometric negative controls, and response-length adjustment.
 
 Independently estimated role scores in DeepSeek were strongly correlated (**r = 0.977**), but in a model-masked human evaluation of 96 matched role–question pairs, Llama sustained the requested persona in **93/96** answers compared with **4/96** for DeepSeek. Adjusting for response length also reduced the DeepSeek correlation to 0.878. Together, these findings show why reproducibility of an internal representation is not sufficient evidence that it captures the intended behavioral concept. The research informs the design of more valid interpretability probes and behavioral evaluation protocols for foundation models.
 
 ### [RLHFless: Serverless Computing for Efficient RLHF](https://arxiv.org/abs/2602.22718v1)
 
 **Co-authored arXiv v1 preprint · AIRS Research Fellow · AIRS Fellowship** · IntelliSys Lab, Stevens Institute of Technology
+
+**Authors (arXiv v1):** [Rui Wei](https://me.waynetech.site/), [Hanfei Yu](https://hanfeiyu.github.io/), [Shubham Jain](https://www.alphaxiv.org/%40shubham-jain-2), Yogarajan Sivakumar, [Devesh Tiwari](https://www.khoury.northeastern.edu/people/devesh-tiwari/), [Jian Li](https://iacs.stonybrook.edu/people/_affiliates/Jian-Li), [Seung-Jong Park](https://campdir.apps.mst.edu/cgi-bin/cgiwrap/campdir/directory.pl?id=spxzb&mode=detail), [Hao Wang](https://www.stevens.edu/profile/hwang9)
 
 Contributed to a research collaboration on making reinforcement learning from human feedback (RLHF) more computationally efficient. LLM post-training alternates between generating responses and updating model parameters; workloads vary as response lengths change, leaving expensive compute resources idle under conventional static resource allocation. I contributed PPO/GRPO pipeline instrumentation, implementation, experiments, and performance analysis using vLLM, FSDP, and Ray.
 
