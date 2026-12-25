@@ -27,17 +27,9 @@ Across 11 controlled interventions, gradient isolation—temporarily blocking th
 
 [Paper](https://doi.org/10.1109/MLSP68619.2026.11772615) · [Code, results, and reproducibility](https://github.com/Yogarajan12/neurostate)
 
-### When Role Representations Diverge from Persona Enactment: The Assistant Axis in a Reasoning Model
-
-**First author · ANTHROLOGOS Workshop at AAAI 2027 (accepted; camera-ready pending)** · Team Lead, Algoverse AI Research Program · **Algoverse Merit Scholarship**
-
-Led a mechanistic interpretability study investigating whether a reproducible direction in an LLM's internal activations actually measures the behavior attributed to it. We compared **DeepSeek-R1-Distill-Llama-8B** and **Llama-3.1-8B-Instruct**, examining the assistant axis, a direction that contrasts the default assistant with other prompted roles. In DeepSeek, I reconstructed role representations across 275 roles and 240 question IDs and tested their robustness across independent question sets, using activation analysis, PCA, geometric negative controls, and response-length adjustment.
-
-Independently estimated role scores in DeepSeek were strongly correlated (**r = 0.977**), but in a model-masked human evaluation of 96 matched role–question pairs, Llama sustained the requested persona in **93/96** answers compared with **4/96** for DeepSeek. Adjusting for response length also reduced the DeepSeek correlation to 0.878. Together, these findings show why reproducibility of an internal representation is not sufficient evidence that it captures the intended behavioral concept. The research informs the design of more valid interpretability probes and behavioral evaluation protocols for foundation models.
-
 ### Explainable and trustworthy clinical AI, causal machine learning, and decision support
 
-**Computational modeling lead · Former NUS Research Assistant; continuing research collaboration** · National University of Singapore × Singapore General Hospital
+**Computational modeling lead · Former NUS Research Assistant; continuing research collaboration** · National University of Singapore × Singapore General Hospital | Duke-NUS Medical School
 
 Lead computational research on extubation readiness, reintubation risk, and ICU length of stay using longitudinal, multimodal electronic health records (EHRs), including vital signs, ventilator measurements, laboratory results, and medications. My central research question concerns the **explainability, interpretability, and trustworthiness of clinical machine learning**: do prediction models learn about patients' underlying physiological condition or reproduce decisions clinicians have already made? A highly accurate model may provide little independent information at the bedside if it learns the care processes that also generate its training labels.
 
@@ -49,6 +41,14 @@ Lead computational research on extubation readiness, reintubation risk, and ICU 
 - **Causal inference and time-to-event modeling.** Conducted target trial emulation using cross-fitted augmented inverse-probability weighting and negative-control analysis, alongside competing-risks modeling for ICU length of stay. The work examines assumptions and potential confounding when using observational clinical data to study interventions and patient outcomes.
 
 The broader contribution is a methodology for evaluating **whether clinical models provide independent, actionable information beyond what clinicians already know or have acted upon**, rather than relying on predictive performance alone. I aim to extend this research to other clinician-dependent outcomes and multimodal biomedical models, integrating explainable and interpretable AI, causal reasoning, uncertainty quantification, and clinically meaningful validation to develop trustworthy biomedical models in collaboration with domain experts.
+
+### When Role Representations Diverge from Persona Enactment: The Assistant Axis in a Reasoning Model
+
+**First author · ANTHROLOGOS Workshop at AAAI 2027 (accepted; camera-ready pending)** · Team Lead, Algoverse AI Research Program · **Algoverse Merit Scholarship**
+
+Led a mechanistic interpretability study investigating whether a reproducible direction in an LLM's internal activations actually measures the behavior attributed to it. We compared **DeepSeek-R1-Distill-Llama-8B** and **Llama-3.1-8B-Instruct**, examining the assistant axis, a direction that contrasts the default assistant with other prompted roles. In DeepSeek, I reconstructed role representations across 275 roles and 240 question IDs and tested their robustness across independent question sets, using activation analysis, PCA, geometric negative controls, and response-length adjustment.
+
+Independently estimated role scores in DeepSeek were strongly correlated (**r = 0.977**), but in a model-masked human evaluation of 96 matched role–question pairs, Llama sustained the requested persona in **93/96** answers compared with **4/96** for DeepSeek. Adjusting for response length also reduced the DeepSeek correlation to 0.878. Together, these findings show why reproducibility of an internal representation is not sufficient evidence that it captures the intended behavioral concept. The research informs the design of more valid interpretability probes and behavioral evaluation protocols for foundation models.
 
 ### [RLHFless: Serverless Computing for Efficient RLHF](https://arxiv.org/abs/2602.22718v1)
 
