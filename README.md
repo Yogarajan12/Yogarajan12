@@ -21,7 +21,7 @@ Across these directions, I combine methodological development with explicit test
 
 **First author · IEEE MLSP 2026 (published)** · M.S. Research Capstone, Stevens Institute of Technology
 
-**Authors:** Yogarajan Sivakumar, [Hong Man](https://www.stevens.edu/profile/hman)
+**Authors:** **Yogarajan Sivakumar**, [Hong Man](https://www.stevens.edu/profile/hman)
 
 Developed an interpretable, multiresolution EEG transformer to study how neural networks represent changes in brain activity, rather than simply classifying a recording as a particular state. The motivation is that the timing and meaning of physiological transitions matter in applications such as seizure monitoring and sleep analysis. I designed a boundary-learning module that shapes the model's attention and investigated why the auxiliary output could collapse to a nearly constant signal even while classification remained effective.
 
@@ -50,7 +50,7 @@ The broader contribution is a methodology for evaluating **whether clinical mode
 
 **First author · ANTHROLOGOS Workshop at AAAI 2027 (accepted; camera-ready pending)** · Team Lead, Algoverse AI Research Program · **Algoverse Merit Scholarship**
 
-**Authors:** Yogarajan Sivakumar, Parth Agarwal, [Thomas Jiralerspong](https://thomas.jiralerspong.com/), [Konstantinos Krampis](https://www.gc.cuny.edu/people/konstantinos-krampis)
+**Authors:** **Yogarajan Sivakumar**, Parth Agarwal, [Thomas Jiralerspong](https://thomas.jiralerspong.com/), [Konstantinos Krampis](https://www.gc.cuny.edu/people/konstantinos-krampis)
 
 Led a mechanistic interpretability study building on Anthropic's [*The Assistant Axis: Situating and Stabilizing the Character of Large Language Models*](https://www.anthropic.com/research/assistant-axis). Our work investigates whether a reproducible direction in an LLM's internal activations actually measures the behavior attributed to it, extending the original investigation to reasoning models and testing the relationship between internal role representations and observable persona enactment. We compared **DeepSeek-R1-Distill-Llama-8B** and **Llama-3.1-8B-Instruct**, examining the assistant axis, a direction that contrasts the default assistant with other prompted roles. In DeepSeek, I reconstructed role representations across 275 roles and 240 question IDs and tested their robustness across independent question sets, using activation analysis, PCA, geometric negative controls, and response-length adjustment.
 
@@ -60,7 +60,7 @@ Independently estimated role scores in DeepSeek were strongly correlated (**r = 
 
 **Co-authored arXiv v1 preprint · Research Fellow · AI Research in Summer Fellowship** · IntelliSys Lab, Stevens Institute of Technology
 
-**Authors (arXiv v1):** [Rui Wei](https://me.waynetech.site/), [Hanfei Yu](https://hanfeiyu.github.io/), [Shubham Jain](https://www.linkedin.com/in/shubham-jain-jiit/), Yogarajan Sivakumar, [Devesh Tiwari](https://www.khoury.northeastern.edu/people/devesh-tiwari/), [Jian Li](https://iacs.stonybrook.edu/people/_affiliates/Jian-Li), [Seung-Jong Park](https://campdir.apps.mst.edu/cgi-bin/cgiwrap/campdir/directory.pl?id=spxzb&mode=detail), [Hao Wang](https://www.stevens.edu/profile/hwang9)
+**Authors (arXiv v1):** [Rui Wei](https://me.waynetech.site/), [Hanfei Yu](https://hanfeiyu.github.io/), [Shubham Jain](https://www.linkedin.com/in/shubham-jain-jiit/), **Yogarajan Sivakumar**, [Devesh Tiwari](https://www.khoury.northeastern.edu/people/devesh-tiwari/), [Jian Li](https://iacs.stonybrook.edu/people/_affiliates/Jian-Li), [Seung-Jong Park](https://campdir.apps.mst.edu/cgi-bin/cgiwrap/campdir/directory.pl?id=spxzb&mode=detail), [Hao Wang](https://www.stevens.edu/profile/hwang9)
 
 Contributed to a research collaboration on making reinforcement learning from human feedback (RLHF) more computationally efficient. LLM post-training alternates between generating responses and updating model parameters; workloads vary as response lengths change, leaving expensive compute resources idle under conventional static resource allocation. I contributed PPO/GRPO pipeline instrumentation, implementation, experiments, and performance analysis using vLLM, FSDP, and Ray.
 
