@@ -107,7 +107,10 @@ The following methods and tools reflect my research, graduate projects, undergra
 
 ### Software and computing
 
-- **Programming and research workflows:** Python, C/C++, NumPy, pandas, SciPy, Matplotlib, Seaborn, Jupyter, Google Colab, Git/GitHub, Linux, and Streamlit.
-- **Machine learning and interpretation:** PyTorch, PyTorch Geometric, TensorFlow/Keras, scikit-learn, XGBoost, LightGBM, CatBoost, SHAP, Captum, InterpretML, Cleanlab, Hugging Face Transformers, and Diffusers.
-- **Clinical, causal, molecular, and signal analysis:** lifelines, EconML, MNE-Python, ruptures, RDKit, Therapeutics Data Commons, OpenCV, and HDF5.
-- **LLM systems, accelerated and embedded computing:** vLLM, FSDP, Ray, VERL, Hugging Face model tooling, CUDA, SYCL, OpenCL, GPU profiling and parallel programming, and Raspberry Pi.
+- **Programming and research workflows:** Python, C/C++, NumPy, pandas, SciPy, Matplotlib, Seaborn, Jupyter, JupyterLab, Google Colab, Git/GitHub, Linux, Streamlit, Gradio, joblib, PyYAML, tqdm, pytest, and GitHub Actions.
+- **Statistical and classical machine learning:** scikit-learn, Statsmodels, XGBoost, LightGBM, CatBoost, imbalanced-learn, hmmlearn, umap-learn, missingno, and Cleanlab.
+- **Deep learning and generative modeling:** PyTorch, PyTorch Geometric, Torchvision, TensorFlow/Keras, TensorFlow Lite, Hugging Face Transformers, Diffusers, and Hugging Face Accelerate.
+- **Explainability and interpretability:** SHAP, Captum, InterpretML, pytorch-grad-cam (Grad-CAM), transformers-interpret, and BertViz.
+- **Clinical, causal, molecular, and physiological signal analysis:** lifelines, EconML, MNE-Python, ruptures, RDKit, Therapeutics Data Commons (PyTDC), HDF5, and h5py.
+- **Medical imaging, computer vision, and NLP:** OpenCV, scikit-image, Pillow (PIL), NLTK, spaCy, nlpaug, and WordCloud.
+- **LLM systems, accelerated and embedded computing:** vLLM, FSDP, Ray, VERL, Hugging Face model tooling, OpenAI and Anthropic Python SDKs, CUDA, SYCL, OpenCL, Intel oneAPI DPC++ Library (oneDPL), GPU profiling and parallel programming, psutil, memory-profiler, and Raspberry Pi.
