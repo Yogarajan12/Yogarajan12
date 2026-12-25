@@ -58,7 +58,7 @@ Independently estimated role scores in DeepSeek were strongly correlated (**r = 
 
 ### [RLHFless: Serverless Computing for Efficient RLHF](https://arxiv.org/abs/2602.22718v1)
 
-**Co-authored arXiv v1 preprint · AIRS Research Fellow · AIRS Fellowship** · IntelliSys Lab, Stevens Institute of Technology
+**Co-authored arXiv v1 preprint · Research Fellow · AI Research in Summer Fellowship** · IntelliSys Lab, Stevens Institute of Technology
 
 **Authors (arXiv v1):** [Rui Wei](https://me.waynetech.site/), [Hanfei Yu](https://hanfeiyu.github.io/), [Shubham Jain](https://www.linkedin.com/in/shubham-jain-jiit/), Yogarajan Sivakumar, [Devesh Tiwari](https://www.khoury.northeastern.edu/people/devesh-tiwari/), [Jian Li](https://iacs.stonybrook.edu/people/_affiliates/Jian-Li), [Seung-Jong Park](https://campdir.apps.mst.edu/cgi-bin/cgiwrap/campdir/directory.pl?id=spxzb&mode=detail), [Hao Wang](https://www.stevens.edu/profile/hwang9)
 
@@ -68,7 +68,7 @@ The team's serverless framework investigates elastic resource allocation and red
 
 ## Competitions
 
-**First Place — Intuit Explainable ML Prediction Challenge, NYC Tech Week 2026**
+**First Place — Intuit AI/ML Hackathon: Explainable ML Prediction Challenge, New York City Tech Week 2026**
 
 In a two-person team (with [Huilin Tai](https://haleyyytai.github.io/)), built a discrete-time survival modeling framework for lending decisions where repayment outcomes were available only for previously approved, matured loans. I focused on the statistical problems introduced by selective labels, censoring, confounding, and informative missingness, and on connecting model predictions to an explicit profit-based decision policy rather than optimizing classification accuracy alone. We evaluated inverse-propensity weighting as an overlap diagnostic, calibrated predicted risk, and constructed counterfactual intervention estimates that account for deterministic relationships between features.
 
